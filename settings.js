@@ -2,8 +2,8 @@
 window.PORTFOLIO = {
   name: "Pavlo K.",
   intro: "I build inspection systems, custom hardware, and tools that bring software and machinery together.",
-  about: "I’m a Penn State Abington IT graduate and an IT & Engineering Assistant at Penn State. I take the lead on most of my projects and stay hands-on from start to finish: planning the build, coordinating the team, designing and fabricating parts, integrating electronics and software, and testing the system.",
-  aboutProjects: "I led a student team building a horn antenna radio telescope, designed and built a portable Linux Cyberdeck, and helped take a can-inspection prototype onto a conveyor supplied by Yards Brewing. My background in graphic design still shapes how I build: I think about how things will be made, installed, and used.",
+  about: "I started in graphic design, making technical renderings for signs that had to fit real buildings and be practical to manufacture and install. That experience taught me to think beyond how something looks. Now I bring that same mindset to hardware and automation as an IT & Engineering Assistant at Penn State, where I earned my IT degree at Abington.",
+  aboutProjects: "I take the lead on most of my projects and stay hands-on across CAD, fabrication, electronics, software, and testing. I led a student team building a horn antenna radio telescope, designed and built a portable Linux Cyberdeck, and helped take a can-inspection prototype to final testing on a conveyor supplied by Yards Brewing.",
   email: ""
 };
 
