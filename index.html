@@ -9,10 +9,10 @@ layout: null
   <meta name="description" content="Hardware, design, and engineering projects by Pavlo K.">
   <meta name="theme-color" content="#f2f4ef">
   <title>Pavlo K. | IT, Fabrication &amp; 3D Design</title>
-  <link rel="stylesheet" href="style.css?v=11">
-  <script defer src="settings.js?v=14"></script>
-  <link rel="stylesheet" href="cyberdeck-preview.css?v=15">
-  <script defer src="cyberdeck-preview.js?v=5"></script>
+  <link rel="stylesheet" href="style.css?v=12">
+  <script defer src="settings.js?v=15"></script>
+  <link rel="stylesheet" href="cyberdeck-preview.css?v=16">
+  <script defer src="cyberdeck-preview.js?v=6"></script>
 </head>
 <body>
   <a class="skip" href="#projects">Skip to projects</a>
@@ -50,7 +50,10 @@ layout: null
         <a class="project-card gallery-card" href="galleries/{{ project.slug | escape }}/">
           {% if project.image != '' %}<img class="project-photo" src="{{ project.image | escape }}" alt="{{ project.imageAlt | escape }}" {% if forloop.index > 2 %}loading="lazy" {% endif %}decoding="async">{% endif %}
           <div class="project-body">
-            <p class="tech-label project-category">{{ project.category | escape }}</p>
+            <div class="project-kicker">
+              <p class="tech-label project-category">{{ project.category | escape }}</p>
+              {% if project.slug == 'cyberdeck' %}<span class="fusion-mark" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" focusable="false" aria-hidden="true"><path d="M12 3 21 8 12 13 3 8Z" fill="#f3c591"/><path d="M3 8 12 13V22L3 17Z" fill="#d88f60"/><path d="M12 13 21 8V17L12 22Z" fill="#b96b44"/><path d="m12 3 9 5v9l-9 5-9-5V8l9-5Zm0 10L3 8m9 5 9-5m-9 5v9" stroke="#87441f" stroke-width="1.1" stroke-linejoin="round"/></svg><span>Fusion 360</span></span>{% endif %}
+            </div>
             <h3>{{ project.title | escape }}</h3>
             <p class="project-description">{{ project.description | escape }}</p>
             <ul class="project-tags" aria-label="Tools and skills">
@@ -68,8 +71,9 @@ layout: null
     <section class="about frame" id="about" aria-labelledby="about-title">
       <p class="eyebrow tech-label">About</p>
       <div><h2 id="about-title"><span data-name>Pavlo K.</span></h2><p id="about-copy">At Penn State Abington, I work as an IT &amp; Engineering Assistant focused on hardware integration and automation. It’s also where I earned my bachelor’s degree in Information Technology.</p>
-        <p id="about-background">I started in graphic design, creating technical renderings and 3D models for signage. Designing around material dimensions, fabrication methods, and installation constraints taught me to think about how a design gets built. I bring that same approach to my hardware projects at Penn State.</p>
-        <p id="about-projects">I often lead projects from early design through testing and stay hands-on with Fusion 360 CAD/CAM, CNC fabrication, 3D printing, embedded controls, and software. I also assemble and troubleshoot electronics and support IT infrastructure, including server racks, backup power, networking, and cabling.</p>
+        <p id="about-background">I started in graphic design, creating technical renderings and 3D models for signage. Designing around real materials, fabrication methods, and installation constraints taught me to think about how a design gets built. I bring that same thinking to the parts I make and test at Penn State.</p>
+        <p id="about-projects">At Penn State, I led a student team building and calibrating a horn antenna radio telescope and worked with a university team on a can-inspection system for Yards Brewing. For Yards, I wrote a C app to adjust camera position and used Python and OpenCV to capture images as cans moved down the conveyor.</p>
+        <p id="about-skills">My work also includes Fusion 360 CAD/CAM, CNC fabrication, 3D printing, electronics troubleshooting, and IT infrastructure.</p>
       </div>
     </section>
   </main>

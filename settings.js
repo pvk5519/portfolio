@@ -3,8 +3,9 @@ window.PORTFOLIO = {
   name: "Pavlo K.",
   intro: "I went from designing things for other people to fabricate to building them myself. Today I work across CAD, electronics, and fabrication, and I write the software that makes the hardware run.",
   about: "At Penn State Abington, I work as an IT & Engineering Assistant focused on hardware integration and automation. It’s also where I earned my bachelor’s degree in Information Technology.",
-  aboutBackground: "I started in graphic design, creating technical renderings and 3D models for signage. Designing around material dimensions, fabrication methods, and installation constraints taught me to think about how a design gets built. I bring that same approach to my hardware projects at Penn State.",
-  aboutProjects: "I often lead projects from early design through testing and stay hands-on with Fusion 360 CAD/CAM, CNC fabrication, 3D printing, embedded controls, and software. I also assemble and troubleshoot electronics and support IT infrastructure, including server racks, backup power, networking, and cabling."
+  aboutBackground: "I started in graphic design, creating technical renderings and 3D models for signage. Designing around real materials, fabrication methods, and installation constraints taught me to think about how a design gets built. I bring that same thinking to the parts I make and test at Penn State.",
+  aboutProjects: "At Penn State, I led a student team building and calibrating a horn antenna radio telescope and worked with a university team on a can-inspection system for Yards Brewing. For Yards, I wrote a C app to adjust camera position and used Python and OpenCV to capture images as cans moved down the conveyor.",
+  aboutSkills: "My work also includes Fusion 360 CAD/CAM, CNC fabrication, 3D printing, electronics troubleshooting, and IT infrastructure."
 };
 
 (() => {
@@ -14,4 +15,5 @@ window.PORTFOLIO = {
   if (settings.about && document.getElementById("about-copy")) document.getElementById("about-copy").textContent = settings.about;
   if (settings.aboutBackground && document.getElementById("about-background")) document.getElementById("about-background").textContent = settings.aboutBackground;
   if (settings.aboutProjects && document.getElementById("about-projects")) document.getElementById("about-projects").textContent = settings.aboutProjects;
+  if (settings.aboutSkills && document.getElementById("about-skills")) document.getElementById("about-skills").textContent = settings.aboutSkills;
 })();

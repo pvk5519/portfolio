@@ -70,28 +70,31 @@
   window.addEventListener('scroll', stopAuto, {passive: true});
   document.addEventListener('visibilitychange', stopAuto);
   reducedMotion.addEventListener?.('change', stopAuto);
-  art.addEventListener('pointerdown', event => {
-    if (!event.isPrimary || event.button !== 0) return;
-    stopAuto();
-    pointer = event.pointerId;
-    dragged = false;
-    originX = event.clientX;
-    originFrame = index;
-    art.setPointerCapture(pointer);
-  });
-  art.addEventListener('pointermove', event => {
-    if (event.pointerId === pointer) {
-      if (Math.abs(event.clientX - originX) > 5) dragged = true;
-      if (dragged) { manual = true; activate(); seek(originFrame + steps(event.clientX - originX)); }
-    }
-  });
-  for (const type of ['pointerup','lostpointercapture','pointercancel']) {
-    art.addEventListener(type, event => {
+  const hint = hero.querySelector('.rotate-indicator');
+  [art, hint].filter(Boolean).forEach(surface => {
+    surface.addEventListener('pointerdown', event => {
+      if (pointer !== null || !event.isPrimary || event.button !== 0) return;
+      stopAuto();
+      pointer = event.pointerId;
+      dragged = false;
+      originX = event.clientX;
+      originFrame = index;
+      surface.setPointerCapture(pointer);
+    });
+    surface.addEventListener('pointermove', event => {
       if (event.pointerId === pointer) {
-        pointer = null;
+        if (Math.abs(event.clientX - originX) > 5) dragged = true;
+        if (dragged) { manual = true; activate(); seek(originFrame + steps(event.clientX - originX)); }
       }
     });
-  }
+    for (const type of ['pointerup','lostpointercapture','pointercancel']) {
+      surface.addEventListener(type, event => {
+        if (event.pointerId === pointer) {
+          pointer = null;
+        }
+      });
+    }
+  });
   art.addEventListener('keydown', event => {
     if (!['ArrowLeft','ArrowRight','Home'].includes(event.key)) return;
     event.preventDefault();

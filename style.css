@@ -109,3 +109,30 @@ dialog{border:0;padding:0;margin:auto;max-width:none;width:min(95vw,90rem);max-h
   .rotate-indicator{position:absolute;left:50%;bottom:calc(100% + .8rem);translate:-50% 0;margin:0;white-space:nowrap}
 }
 @media(prefers-reduced-motion:reduce){.rotate-indicator>svg{animation:none}}
+
+
+/* The hint shares the artwork's drag gesture; it is not a click control. */
+.deck-intro .deck-hero::after{content:"";position:absolute;inset:0 0 -22px;pointer-events:auto}
+.deck-intro .rotate-indicator{pointer-events:auto;cursor:grab;touch-action:pan-y;user-select:none}
+.rotate-indicator::after{content:"";position:absolute;inset:-8px -12px}
+.deck-intro .rotate-indicator:active{cursor:grabbing}
+@media(max-width:620px){
+  .deck-intro .rotate-indicator{position:relative;translate:0 -20px}
+}
+@media(min-width:621px){
+  .deck-intro .rotate-indicator{bottom:calc(100% + .8rem + 20px)}
+}
+
+/* Muted copper and sage, with a hand-drawn CAD cube on the Cyberdeck card. */
+.project-kicker{display:flex;align-items:center;justify-content:space-between;gap:.45rem;margin:0 0 .45rem}
+.project-kicker .project-category{margin:0}
+.fusion-mark{flex:0 0 auto;display:inline-flex;align-items:center;gap:.34rem;
+  padding:.19rem .4rem;border:1px solid #dfb89d;border-radius:.22rem;background:#f8eade;
+  color:#85441f;font:650 .66rem/1.1 var(--mono);letter-spacing:.035em;white-space:nowrap}
+.fusion-mark svg{display:block;width:1rem;height:1rem}
+.gallery-card .project-body{background:#faf5ee}
+.gallery-card:nth-child(even) .project-body{background:#eef4ef}
+.gallery-card:nth-child(even) .project-category{color:#386257}
+.detail-intro .project-tags li:not(:first-child){background:#e7f0e9;border-color:#b9cfc0}
+.detail-photos .photo figcaption,.detail-videos .video-clip figcaption{border-inline-start-color:#bf916d}
+.footer::before{width:3rem;background:linear-gradient(90deg,var(--portfolio-copper) 0 54%,#7da193 54% 100%)}
