@@ -1,4 +1,4 @@
-# Pavlo K. | Hardware & Design
+# Pavlo K. | IT, Fabrication & 3D Design
 
 GitHub Pages serves the site from the root of `main`. The homepage links to one gallery per project. Pictures remain visible without JavaScript; the image viewer is an optional enhancement.
 

@@ -97,3 +97,23 @@ dialog{border:0;padding:0;margin:auto;max-width:none;width:min(95vw,90rem);max-h
 .footer{position:relative}
 .footer::before{content:"";position:absolute;top:-1px;left:0;width:2.2rem;height:2px;background:var(--portfolio-copper)}
 @media(max-width:620px){.detail-intro::after{top:2.4rem}}
+
+/* Project numbers and layout marks echo an engineering drawing. */
+.gallery-card{position:relative;isolation:isolate}
+.project-index{position:absolute;top:.65rem;right:.65rem;z-index:1;pointer-events:none;
+  box-sizing:border-box;min-width:2.55rem;padding:.3rem .6rem;text-align:center;
+  background:#faf8f1;color:var(--copper-ink);border:1px solid var(--copper-line);border-top:2px solid var(--portfolio-copper);
+  font:650 .77rem/1.25 var(--mono);letter-spacing:.08em;font-variant-numeric:tabular-nums;
+  transition:translate .18s ease-out}
+.gallery-card:is(:hover,:focus-visible) .project-index{translate:0 2px}
+@media(min-width:860px){
+  .about{position:relative}
+  .about::after{content:"";position:absolute;left:0;top:7.25rem;width:clamp(5rem,10vw,9rem);height:4.6rem;pointer-events:none;
+    border-top:1px solid var(--copper-line);border-left:1px solid var(--copper-line);
+    background:linear-gradient(var(--portfolio-copper),var(--portfolio-copper)) left top/7px 7px no-repeat,
+               radial-gradient(circle,var(--copper-line) 1px,transparent 1.25px) 0 0/14px 14px}
+}
+@media(prefers-reduced-motion:reduce){
+  .gallery-card .project-index{transition:none}
+  .gallery-card:is(:hover,:focus-visible) .project-index{translate:none}
+}

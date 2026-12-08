@@ -8,23 +8,23 @@ layout: null
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Hardware, design, and engineering projects by Pavlo K.">
   <meta name="theme-color" content="#f2f4ef">
-  <title>Pavlo K. | Hardware &amp; Design</title>
-  <link rel="stylesheet" href="style.css?v=8">
-  <script defer src="settings.js?v=13"></script>
+  <title>Pavlo K. | IT, Fabrication &amp; 3D Design</title>
+  <link rel="stylesheet" href="style.css?v=9">
+  <script defer src="settings.js?v=14"></script>
   <link rel="stylesheet" href="cyberdeck-preview.css?v=15">
   <script defer src="cyberdeck-preview.js?v=5"></script>
 </head>
 <body>
   <a class="skip" href="#projects">Skip to projects</a>
   <header class="site-header frame">
-    <a href="./" class="wordmark"><span data-name>Pavlo K.</span><span class="brand-label">Hardware &amp; Design</span></a>
+    <a href="./" class="wordmark"><span data-name>Pavlo K.</span><span class="brand-label">IT, Fabrication &amp; 3D Design</span></a>
     <nav aria-label="Primary"><a href="#about">About</a></nav>
   </header>
   <main>
     <section class="intro frame deck-intro" aria-labelledby="headline">
       <div class="intro-text"><h1 id="headline">Hands-on<br> <em>with technology</em></h1>
       <div class="intro-aside">
-        <p class="intro-copy" id="intro-copy">I started in graphic design and moved into IT and hardware. I build things with my hands and turn ideas into working prototypes.</p>
+        <p class="intro-copy" id="intro-copy">I went from designing things for other people to fabricate to building them myself. Today I work across CAD, electronics, and fabrication, and I write the software that makes the hardware run.</p>
         <div class="hero-links" aria-label="Professional links">
           <a href="assets/pavlo-krykavskyi-resume.pdf" download aria-label="Download résumé (PDF)">Download résumé<span class="resume-file-type" aria-hidden="true">&nbsp;(PDF)</span></a>
           <a href="https://www.linkedin.com/in/pavlo-krykavskyi/">LinkedIn</a>
@@ -47,6 +47,7 @@ layout: null
       <div class="project-grid" id="project-grid">
         {% for project in site.data.engineering_projects %}
         <a class="project-card gallery-card" href="galleries/{{ project.slug | escape }}/">
+          <span class="project-index" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
           {% if project.image != '' %}<img class="project-photo" src="{{ project.image | escape }}" alt="{{ project.imageAlt | escape }}" {% if forloop.index > 2 %}loading="lazy" {% endif %}decoding="async">{% endif %}
           <div class="project-body">
             <p class="tech-label project-category">{{ project.category | escape }}</p>
@@ -66,8 +67,9 @@ layout: null
     </section>
     <section class="about frame" id="about" aria-labelledby="about-title">
       <p class="eyebrow tech-label">About</p>
-      <div><h2 id="about-title"><span data-name>Pavlo K.</span></h2><p id="about-copy">I started in graphic design, creating technical renderings and 3D models for signage. The work meant designing around material dimensions, fabrication methods, and installation constraints. I earned my IT degree at Penn State Abington and now work at Penn State as an IT &amp; Engineering Assistant, focused on hardware integration and automation.</p>
-        <p id="about-projects">I often lead projects from early design through testing and stay hands-on with Fusion 360 CAD/CAM, CNC fabrication, embedded controls, and software. My experience also includes rapid prototyping with 3D printing, assembling and troubleshooting electronics, and supporting IT infrastructure, from server racks and backup power to networking and cabling.</p>
+      <div><h2 id="about-title"><span data-name>Pavlo K.</span></h2><p id="about-copy">At Penn State Abington, I work as an IT &amp; Engineering Assistant focused on hardware integration and automation. It’s also where I earned my bachelor’s degree in Information Technology.</p>
+        <p id="about-background">I started in graphic design, creating technical renderings and 3D models for signage. Designing around material dimensions, fabrication methods, and installation constraints taught me to think about how a design gets built. I bring that same approach to my hardware projects at Penn State.</p>
+        <p id="about-projects">I often lead projects from early design through testing and stay hands-on with Fusion 360 CAD/CAM, CNC fabrication, 3D printing, embedded controls, and software. I also assemble and troubleshoot electronics and support IT infrastructure, including server racks, backup power, networking, and cabling.</p>
       </div>
     </section>
   </main>
