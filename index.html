@@ -9,7 +9,7 @@ layout: null
   <meta name="description" content="Hardware, design, and engineering projects by Pavlo K.">
   <meta name="theme-color" content="#f2f4ef">
   <title>Pavlo K. | IT, Fabrication &amp; 3D Design</title>
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=13">
   <script defer src="settings.js?v=15"></script>
   <link rel="stylesheet" href="cyberdeck-preview.css?v=16">
   <script defer src="cyberdeck-preview.js?v=6"></script>
@@ -50,10 +50,7 @@ layout: null
         <a class="project-card gallery-card" href="galleries/{{ project.slug | escape }}/">
           {% if project.image != '' %}<img class="project-photo" src="{{ project.image | escape }}" alt="{{ project.imageAlt | escape }}" {% if forloop.index > 2 %}loading="lazy" {% endif %}decoding="async">{% endif %}
           <div class="project-body">
-            <div class="project-kicker">
-              <p class="tech-label project-category">{{ project.category | escape }}</p>
-              {% if project.slug == 'cyberdeck' %}<span class="fusion-mark" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" focusable="false" aria-hidden="true"><path d="M12 3 21 8 12 13 3 8Z" fill="#f3c591"/><path d="M3 8 12 13V22L3 17Z" fill="#d88f60"/><path d="M12 13 21 8V17L12 22Z" fill="#b96b44"/><path d="m12 3 9 5v9l-9 5-9-5V8l9-5Zm0 10L3 8m9 5 9-5m-9 5v9" stroke="#87441f" stroke-width="1.1" stroke-linejoin="round"/></svg><span>Fusion 360</span></span>{% endif %}
-            </div>
+            <p class="tech-label project-category">{{ project.category | escape }}</p>
             <h3>{{ project.title | escape }}</h3>
             <p class="project-description">{{ project.description | escape }}</p>
             <ul class="project-tags" aria-label="Tools and skills">
