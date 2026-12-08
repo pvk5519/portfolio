@@ -2,7 +2,7 @@
   {
     "category": "Machine vision",
     "title": "Yards Brewing can inspection",
-    "description": "Our Penn State Abington team started with a benchtop prototype to inspect unlidded cans. We mounted the system on a conveyor supplied by Yards Brewing and are in the final stages of testing. I worked on the camera mount, motion controls, capture timing, and integration of the on-device classifier.",
+    "description": "Yards Brewing needed to reject defective cans before sealing. I led the design of three options and helped bring a machine-vision prototype to final testing on a Yards-supplied conveyor.",
     "tags": [
       "Raspberry Pi 5",
       "Hailo-8",
@@ -14,12 +14,17 @@
     "collection": "Yards Brewing",
     "slug": "yards-brewing",
     "photo_count": 5,
-    "video_count": 1
+    "video_count": 1,
+    "story": {
+      "problem": "Yards Brewing approached Penn State Abington and my supervisor, Joe Oakes, because they had no system to catch and reject defective cans before sealing.",
+      "built": "I led the design of three inspection and rejection concepts for Yards to evaluate. Our team took a benchtop machine-vision prototype through to installation on a conveyor supplied by Yards, where the system is now in final testing.",
+      "method": "One option used an off-the-shelf Keyence camera, but it still needed a custom enclosure and a way to adjust camera position. For the prototype, I worked on the camera mount, motion controls, and capture timing, and integrated on-device classification using a Raspberry Pi 5 and Hailo-8."
+    }
   },
   {
     "category": "Embedded hardware",
     "title": "Portable Linux cyberdeck",
-    "description": "I built a portable Ubuntu workstation during my Penn State internship. It pairs a Raspberry Pi 5 (16 GB) and 256 GB NVMe SSD with a 7-inch touchscreen, integrated keyboard and touchpad, and a 20,000 mAh battery. I iterated on the enclosure in Fusion 360, moving from 3D-printed fit tests to CNC-machined aluminum parts, and demoed it at Penn State’s Impact Forum.",
+    "description": "I built a battery-powered Linux cyberdeck in two months as a Penn State internship project. The working prototype combines a touchscreen, keyboard, and wireless tools in a custom enclosure.",
     "tags": [
       "Raspberry Pi 5",
       "Fusion 360",
@@ -32,12 +37,17 @@
     "collection": "Cyberdeck",
     "slug": "cyberdeck",
     "photo_count": 6,
-    "video_count": 3
+    "video_count": 3,
+    "story": {
+      "problem": "For my engineering and IT internship at Penn State, I wanted a self-contained Linux workstation for hands-on hardware, networking, and wireless experiments without relying on a desk setup.",
+      "built": "In two months, I built a working Ubuntu cyberdeck with a Raspberry Pi 5, NVMe storage, a 7-inch touchscreen, an integrated keyboard and touchpad, and a 20,000 mAh battery. I demonstrated it at Penn State’s Impact Forum.",
+      "method": "I laid out the components in Fusion 360 and used 3D-printed fit tests to refine the enclosure around the electronics and controls. The next step is to machine the enclosure in aluminum."
+    }
   },
   {
     "category": "Field repair",
     "title": "Industrial CNC repair & calibration",
-    "description": "I repaired and calibrated a three-axis industrial CNC machine for a metal siding company. The gallery shows the machine, its operator controls, and the wiring inside the drive cabinet.",
+    "description": "A metal siding company hired me on a four-month contract to get its CNC machine running again. I restored the machine, built an operator interface, and scripted repetitive Fusion 360 work.",
     "tags": [
       "CNC repair",
       "Calibration",
@@ -49,16 +59,26 @@
     "collection": "Industrial CNC",
     "slug": "industrial-cnc",
     "photo_count": 5,
-    "video_count": 0
+    "video_count": 0,
+    "story": {
+      "problem": "The company’s industrial CNC was out of service, and the team needed a practical way to get back to cutting siding parts in different sizes.",
+      "built": "I returned the three-axis machine to working order, built an operator interface, and automated repetitive steps in preparing CNC files. The company was able to resume operations.",
+      "method": "I used what I learned rebuilding the university gantry to troubleshoot and calibrate the industrial machine. I wrote Fusion 360 scripts to apply sizing changes to the company’s designs and generate the files needed for machining."
+    },
+    "related": {
+      "slug": "university-cnc",
+      "label": "See the university gantry rebuild that led to this contract"
+    }
   },
   {
     "category": "Robotics",
     "title": "Mini Pupper vision & tracking",
-    "description": "I modified a MangDang Mini Pupper quadruped to add a camera-based vision system and visual tracking. The robot platform is MangDang’s; the vision and tracking integration was my contribution.",
+    "description": "For my capstone, I modified a MangDang Mini Pupper so our team could use camera-based navigation to solve a maze.",
     "tags": [
-      "Mini Pupper",
+      "MangDang Mini Pupper",
       "Computer vision",
-      "Visual tracking"
+      "AprilTags",
+      "Laser cutting"
     ],
     "icon": "inspection",
     "image": "assets/project-robot-dog-bench.webp",
@@ -66,12 +86,17 @@
     "collection": "Robot Dog",
     "slug": "mini-pupper",
     "photo_count": 2,
-    "video_count": 1
+    "video_count": 1,
+    "story": {
+      "problem": "Our capstone team needed an off-the-shelf quadruped to navigate a maze using its own camera instead of relying on a person to guide it.",
+      "built": "I added a camera-based vision system to a MangDang Mini Pupper. Our team used that system with AI-assisted navigation, and the robot successfully completed the maze.",
+      "method": "I laser-cut a camera mount and added AprilTags as visual landmarks. The vision system tracked the tags and used them to estimate distance for navigation."
+    }
   },
   {
     "category": "Fabrication & motion",
     "title": "Custom three-axis CNC",
-    "description": "I assembled a stepper-driven CNC mill and set it up for university prototyping. I used Fusion 360 to create toolpaths and machined parts in aluminum, wood, and plastics.",
+    "description": "An ACURA project started as a camera gantry for scanning a workbench. I rebuilt the gantry into a working three-axis CNC for university prototyping.",
     "tags": [
       "CNC milling",
       "CAM & G-code",
@@ -83,12 +108,21 @@
     "collection": "University CNC",
     "slug": "university-cnc",
     "photo_count": 1,
-    "video_count": 0
+    "video_count": 0,
+    "story": {
+      "problem": "Our ACURA project needed a way to move a camera over a workbench so it could scan objects. The original gantry ended up needing a complete rebuild.",
+      "built": "I rebuilt the gantry as a stepper-driven, three-axis CNC and put it to work on university prototypes.",
+      "method": "I assembled and set up the motion system, then used Fusion 360 to generate toolpaths and machine parts in aluminum, wood, and plastics. That experience led to a four-month industrial CNC repair contract."
+    },
+    "related": {
+      "slug": "industrial-cnc",
+      "label": "See the industrial CNC repair and automation project"
+    }
   },
   {
     "category": "Instrumentation",
     "title": "Horn antenna radio telescope",
-    "description": "I helped build and calibrate an amateur radio telescope at Penn State Abington. I mentored student builders and worked through assembly and signal troubleshooting with the team.",
+    "description": "I led a team of community college students in building and testing a horn antenna radio telescope from hardware-store materials and a radio amplifier.",
     "tags": [
       "RF hardware",
       "Calibration",
@@ -99,7 +133,12 @@
     "imageAlt": "Research team seated beside the horn antenna and their poster",
     "collection": "Radio Astronomy",
     "slug": "radio-telescope",
-    "photo_count": 2,
-    "video_count": 0
+    "photo_count": 4,
+    "video_count": 0,
+    "story": {
+      "problem": "For an ACURA project, we needed a low-cost radio telescope that students could build and test themselves.",
+      "built": "I led a team of community college students in building a working microwave horn radio telescope from scratch.",
+      "method": "We built the horn from foil-faced insulation board and paired it with a low-noise amplifier and a software-defined radio receiver. We replaced the original wooden base with a telescope mount for steadier pointing, then worked through calibration and signal troubleshooting as a team."
+    }
   }
 ]

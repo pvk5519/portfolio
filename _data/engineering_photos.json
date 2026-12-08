@@ -112,6 +112,20 @@
     "cover": false
   },
   {
+    "src": "assets/project-radio-telescope-technical-poster.webp",
+    "collection": "Radio Astronomy",
+    "title": "Microwave horn design poster",
+    "alt": "Poster titled Development of a Simple Microwave Horn for Astronomy, with photos of component and mounting details",
+    "cover": false
+  },
+  {
+    "src": "assets/project-radio-pulsar-first-place.webp",
+    "collection": "Radio Astronomy",
+    "title": "Related research: first-place ACURA pulsar poster",
+    "alt": "Pavlo and a research collaborator beside their poster on giant pulses from a pulsar",
+    "cover": false
+  },
+  {
     "src": "assets/project-cyberdeck-portrait.webp",
     "collection": "Cyberdeck",
     "title": "Cyberdeck powered on",

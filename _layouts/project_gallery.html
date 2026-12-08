@@ -9,7 +9,7 @@
   <meta name="description" content="{{ project.description | escape }}">
   <meta name="theme-color" content="#f2f4ef">
   <title>{{ project.title | escape }} | Pavlo K. | Hardware &amp; Design</title>
-  <link rel="stylesheet" href="../../style.css?v=6">
+  <link rel="stylesheet" href="../../style.css?v=7">
   <script defer src="../../settings.js?v=6"></script>
   <script defer src="../../project-viewer.js?v=6"></script>
 </head>
@@ -24,7 +24,16 @@
       <a class="back-link" href="../../#projects">‹ All project galleries</a>
       <p class="eyebrow tech-label" style="margin-top:1.5rem">{{ project.category | escape }}</p>
       <h1 id="project-title">{{ project.title | escape }}</h1>
+      {% if project.story %}
+      <dl class="project-story">
+        <div><dt>Problem</dt><dd>{{ project.story.problem | escape }}</dd></div>
+        <div><dt>What I built</dt><dd>{{ project.story.built | escape }}</dd></div>
+        <div><dt>How I did it</dt><dd>{{ project.story.method | escape }}</dd></div>
+      </dl>
+      {% else %}
       <p class="project-description">{{ project.description | escape }}</p>
+      {% endif %}
+      {% if project.related %}<p class="project-related"><a class="back-link" href="../{{ project.related.slug | escape }}/">{{ project.related.label | escape }} ›</a></p>{% endif %}
       <ul class="project-tags" aria-label="Tools and skills">{% for tag in project.tags %}<li>{{ tag | escape }}</li>{% endfor %}</ul>
       <nav class="detail-nav" aria-label="On this page"><a href="#photos">Photos ({{ photos.size }})</a>{% if video_group %}<a href="#videos">Videos ({{ video_group.clips.size }})</a>{% endif %}</nav>
     </section>
