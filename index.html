@@ -9,7 +9,7 @@ layout: null
   <meta name="description" content="Hardware, design, and engineering projects by Pavlo K.">
   <meta name="theme-color" content="#f2f4ef">
   <title>Pavlo K. | IT, Fabrication &amp; 3D Design</title>
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=11">
   <script defer src="settings.js?v=14"></script>
   <link rel="stylesheet" href="cyberdeck-preview.css?v=15">
   <script defer src="cyberdeck-preview.js?v=5"></script>
@@ -24,7 +24,7 @@ layout: null
     <section class="intro frame deck-intro" aria-labelledby="headline">
       <div class="intro-text"><h1 id="headline">Hands-on<br> <em>with technology</em></h1>
       <div class="intro-aside">
-        <span class="rotate-indicator" aria-hidden="true"><span>←</span> Rotate <span>→</span></span>
+        <span class="rotate-indicator" aria-hidden="true"><svg width="17" height="11" viewBox="0 0 20 13" aria-hidden="true" focusable="false"><path transform="translate(20 0) scale(-1 1)" d="M2 11C8 11 13 8.5 17 3m-5 1L17 3l-.5 5" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Rotate</span><svg width="17" height="11" viewBox="0 0 20 13" aria-hidden="true" focusable="false"><path d="M2 11C8 11 13 8.5 17 3m-5 1L17 3l-.5 5" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         <p class="intro-copy" id="intro-copy">I went from designing things for other people to fabricate to building them myself. Today I work across CAD, electronics, and fabrication, and I write the software that makes the hardware run.</p>
         <div class="hero-links" aria-label="Professional links">
           <a href="assets/pavlo-krykavskyi-resume.pdf" download aria-label="Download résumé (PDF)">Download résumé<span class="resume-file-type" aria-hidden="true">&nbsp;(PDF)</span></a>
@@ -48,7 +48,6 @@ layout: null
       <div class="project-grid" id="project-grid">
         {% for project in site.data.engineering_projects %}
         <a class="project-card gallery-card" href="galleries/{{ project.slug | escape }}/">
-          <span class="project-index" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
           {% if project.image != '' %}<img class="project-photo" src="{{ project.image | escape }}" alt="{{ project.imageAlt | escape }}" {% if forloop.index > 2 %}loading="lazy" {% endif %}decoding="async">{% endif %}
           <div class="project-body">
             <p class="tech-label project-category">{{ project.category | escape }}</p>

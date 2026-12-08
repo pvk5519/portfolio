@@ -89,47 +89,23 @@ dialog{border:0;padding:0;margin:auto;max-width:none;width:min(95vw,90rem);max-h
   background:linear-gradient(var(--portfolio-copper),var(--portfolio-copper)) right top/9px 9px no-repeat;
 }
 .project-story{border-top-color:var(--copper-line)}
-.project-story dt{display:flex;align-items:baseline;gap:.45rem}
-.story-index{color:var(--copper-ink);font-family:var(--mono);font-weight:650;letter-spacing:.03em;font-variant-numeric:tabular-nums}
-@media(min-width:48rem){.project-story>div{grid-template-columns:9.45rem minmax(0,1fr)}}
 .detail-photos>h2::before,.detail-videos>h2::before{content:"";display:block;width:1.35rem;height:2px;margin-bottom:.55rem;background:var(--portfolio-copper)}
 .detail-photos .photo figcaption,.detail-videos .video-clip figcaption{border-inline-start:2px solid var(--copper-line);padding-inline-start:.65rem}
 .footer{position:relative}
 .footer::before{content:"";position:absolute;top:-1px;left:0;width:2.2rem;height:2px;background:var(--portfolio-copper)}
 @media(max-width:620px){.detail-intro::after{top:2.4rem}}
 
-/* Project numbers and layout marks echo an engineering drawing. */
-.gallery-card{position:relative;isolation:isolate}
-.project-index{position:absolute;top:.65rem;right:.65rem;z-index:1;pointer-events:none;
-  box-sizing:border-box;min-width:2.55rem;padding:.3rem .6rem;text-align:center;
-  background:#faf8f1;color:var(--copper-ink);border:1px solid var(--copper-line);border-top:2px solid var(--portfolio-copper);
-  font:650 .77rem/1.25 var(--mono);letter-spacing:.08em;font-variant-numeric:tabular-nums;
-  transition:translate .18s ease-out}
-.gallery-card:is(:hover,:focus-visible) .project-index{translate:0 2px}
-@media(min-width:860px){
-  .about{position:relative}
-  .about::after{content:"";position:absolute;left:0;top:7.25rem;width:clamp(5rem,10vw,9rem);height:4.6rem;pointer-events:none;
-    border-top:1px solid var(--copper-line);border-left:1px solid var(--copper-line);
-    background:linear-gradient(var(--portfolio-copper),var(--portfolio-copper)) left top/7px 7px no-repeat,
-               radial-gradient(circle,var(--copper-line) 1px,transparent 1.25px) 0 0/14px 14px}
-}
-@media(prefers-reduced-motion:reduce){
-  .gallery-card .project-index{transition:none}
-  .gallery-card:is(:hover,:focus-visible) .project-index{translate:none}
-}
-
-/* Visual hint only: the original Cyberdeck input handlers remain untouched. */
+/* Decorative rotation hint inspired by the reference’s mirrored curves. */
 .deck-intro .intro-aside{position:relative}
-.rotate-indicator{display:inline-flex;align-items:center;gap:.42rem;pointer-events:none;
-  margin:0 0 .65rem;padding:.32rem .58rem;border:1px solid var(--copper-line);
-  border-radius:999px;background:var(--copper-paper);color:var(--copper-ink);
-  font:650 .69rem/1.1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
-.rotate-indicator>span{font:650 .89rem/1 var(--sans)}
-.rotate-indicator>span:first-child{--rotate-nudge:-3px}
-.rotate-indicator>span:last-child{--rotate-nudge:3px}
-.rotate-indicator>span{animation:rotate-hint 1.4s ease-in-out .35s 2}
-@keyframes rotate-hint{0%,100%{translate:none}50%{translate:var(--rotate-nudge) 0}}
+.rotate-indicator{display:inline-flex;align-items:center;gap:.3rem;pointer-events:none;
+  margin:0 0 .6rem;color:var(--copper-ink);
+  font:650 .62rem/1.1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.rotate-indicator>svg{display:block;width:1.03rem;height:.67rem;flex:none;
+  animation:rotate-hint 1.4s ease-in-out .35s 2}
+.rotate-indicator>svg:first-child{--rotate-nudge:-2px}
+.rotate-indicator>svg:last-child{--rotate-nudge:2px}
+@keyframes rotate-hint{0%,100%{translate:none}50%{translate:var(--rotate-nudge) -1px}}
 @media(min-width:621px){
-  .rotate-indicator{position:absolute;left:50%;bottom:calc(100% + .65rem);translate:-50% 0;margin:0;white-space:nowrap}
+  .rotate-indicator{position:absolute;left:50%;bottom:calc(100% + .8rem);translate:-50% 0;margin:0;white-space:nowrap}
 }
-@media(prefers-reduced-motion:reduce){.rotate-indicator>span{animation:none}}
+@media(prefers-reduced-motion:reduce){.rotate-indicator>svg{animation:none}}

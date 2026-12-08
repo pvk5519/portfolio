@@ -9,7 +9,7 @@
   <meta name="description" content="{{ project.description | escape }}">
   <meta name="theme-color" content="#f2f4ef">
   <title>{{ project.title | escape }} | Pavlo K. | IT, Fabrication &amp; 3D Design</title>
-  <link rel="stylesheet" href="../../style.css?v=9">
+  <link rel="stylesheet" href="../../style.css?v=11">
   <script defer src="../../settings.js?v=6"></script>
   <script defer src="../../project-viewer.js?v=6"></script>
 </head>
@@ -26,9 +26,9 @@
       <h1 id="project-title">{{ project.title | escape }}</h1>
       {% if project.story %}
       <dl class="project-story">
-        <div><dt><span class="story-index" aria-hidden="true">01</span>Problem</dt><dd>{{ project.story.problem | escape }}</dd></div>
-        <div><dt><span class="story-index" aria-hidden="true">02</span>What I built</dt><dd>{{ project.story.built | escape }}</dd></div>
-        <div><dt><span class="story-index" aria-hidden="true">03</span>How I did it</dt><dd>{{ project.story.method | escape }}</dd></div>
+        <div><dt>Problem</dt><dd>{{ project.story.problem | escape }}</dd></div>
+        <div><dt>What I built</dt><dd>{{ project.story.built | escape }}</dd></div>
+        <div><dt>How I did it</dt><dd>{{ project.story.method | escape }}</dd></div>
       </dl>
       {% else %}
       <p class="project-description">{{ project.description | escape }}</p>
