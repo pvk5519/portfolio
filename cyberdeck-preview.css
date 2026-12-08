@@ -23,7 +23,7 @@
 @media(max-width:620px){
   .intro.deck-intro{padding-block:1.25rem 2.35rem;row-gap:.85rem}
   .deck-intro .intro-text{display:contents}
-  .deck-intro h1{grid-area:1 / 1;z-index:2;pointer-events:none}
+  .deck-intro h1{grid-area:1 / 1;z-index:2;pointer-events:none;translate:0 -.8rem}
   .deck-intro .deck-hero{position:relative;grid-area:1 / 1;inset:auto;translate:none}
   .deck-intro .intro-aside{grid-area:2 / 1;position:relative;z-index:2;margin:0}
 }
