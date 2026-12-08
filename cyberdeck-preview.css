@@ -1,9 +1,13 @@
-.intro.deck-intro{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(1.8rem,4vw,4rem);padding-block:clamp(2.5rem,5.8vw,5.25rem)}
-.deck-intro .intro-aside{margin-top:1.25rem}.deck-intro h1{font-size:clamp(3.4rem,6.9vw,7rem)}
-.deck-intro .intro-text{position:relative;z-index:1}
-.deck-hero{display:block;position:relative;width:min(100%,37rem);aspect-ratio:10/7;margin-inline:auto;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-drag:none;isolation:isolate}
+.intro.deck-intro{position:relative;display:grid;place-items:center;grid-template-columns:minmax(0,1fr);isolation:isolate;text-align:center;min-height:0;padding:clamp(7.25rem,13vw,11rem) 0 clamp(2.6rem,6vw,5rem)}
+.deck-intro::after{inset:.85rem 0 1rem;mask-image:radial-gradient(ellipse at 50% 40%,#000 5%,transparent 72%);opacity:.92}
+.deck-intro .intro-text{position:relative;z-index:2;min-width:0;pointer-events:none}
+.deck-intro h1{position:relative;font-size:clamp(3.5rem,8vw,7.25rem);text-shadow:0 1px 1px #f2f4ef,0 0 .22em #f2f4efd1}
+.deck-intro .intro-aside{margin-top:clamp(1.1rem,3.1vw,2.25rem)}
+.deck-intro .intro-copy{max-width:31rem;margin-inline:auto;pointer-events:auto;text-shadow:0 1px 3px #f2f4ef}
+.deck-intro .hero-links{justify-content:center}
+.deck-intro .hero-links a{pointer-events:auto}
+.deck-hero{position:absolute;z-index:1;top:clamp(10rem,16.5vw,14.5rem);left:50%;translate:-50% -50%;display:block;width:min(75%,42.5rem);aspect-ratio:10/7;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-drag:none;opacity:.65}
 .deck-hero:active{cursor:grabbing}
-.deck-hero::before{position:absolute;content:"";z-index:-1;inset:9% 4%;background:radial-gradient(ellipse at 50% 58%,#9ba99c55,transparent 68%)}
 .deck-hero img,.deck-hero canvas{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .deck-hero[data-spun] img{visibility:hidden}
-@media(max-width:840px){.intro.deck-intro{grid-template-columns:minmax(0,1fr);gap:.9rem}.deck-intro h1{font-size:clamp(2.95rem,10vw,5.35rem)}.deck-hero{width:min(100%,28rem)}}
+@media(max-width:620px){.intro.deck-intro{padding-block:clamp(5rem,18vw,7rem) 2.35rem}.deck-intro h1{font-size:clamp(2.85rem,10.6vw,4.75rem)}.deck-hero{top:clamp(8rem,30vw,11rem);width:min(calc(100% + .6rem),30rem);opacity:.46}.deck-intro .intro-copy{max-width:26rem}}
