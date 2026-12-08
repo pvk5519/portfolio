@@ -101,10 +101,10 @@ dialog{border:0;padding:0;margin:auto;max-width:none;width:min(95vw,90rem);max-h
   margin:0 0 .6rem;color:var(--copper-ink);
   font:650 .62rem/1.1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
 .rotate-indicator>svg{display:block;width:1.03rem;height:.67rem;flex:none;
-  animation:rotate-hint 1.25s ease-in-out .3s 3}
+  animation:rotate-hint 5s ease-in-out .3s infinite}
 .rotate-indicator>svg:first-child{--rotate-nudge:-4px;--rotate-tilt:-6deg}
 .rotate-indicator>svg:last-child{--rotate-nudge:4px;--rotate-tilt:6deg}
-@keyframes rotate-hint{0%,100%{translate:none;rotate:none}50%{translate:var(--rotate-nudge) -2px;rotate:var(--rotate-tilt)}}
+@keyframes rotate-hint{0%,25%,100%{translate:none;rotate:none}12.5%{translate:var(--rotate-nudge) -2px;rotate:var(--rotate-tilt)}}
 @media(min-width:621px){
   .rotate-indicator{position:absolute;left:50%;bottom:calc(100% + .8rem);translate:-50% 0;margin:0;white-space:nowrap}
 }
