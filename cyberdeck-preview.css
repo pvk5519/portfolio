@@ -53,3 +53,8 @@
   .deck-intro + .projects .gallery-card-meta > span{transition:none}
   .deck-intro + .projects .gallery-card:is(:hover,:focus-visible) .gallery-card-meta > span{transform:none}
 }
+@media(min-width:621px){
+  .intro.deck-intro{--desktop-hero-lift:clamp(1.75rem,3vw,2.75rem);margin-block-start:calc(0px - var(--desktop-hero-lift))}
+  .intro.deck-intro::before{inset-block-start:var(--desktop-hero-lift)}
+  .intro.deck-intro::after{inset-block-start:calc(var(--desktop-hero-lift) + .85rem)}
+}
