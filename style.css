@@ -117,3 +117,19 @@ dialog{border:0;padding:0;margin:auto;max-width:none;width:min(95vw,90rem);max-h
   .gallery-card .project-index{transition:none}
   .gallery-card:is(:hover,:focus-visible) .project-index{translate:none}
 }
+
+/* Visual hint only: the original Cyberdeck input handlers remain untouched. */
+.deck-intro .intro-aside{position:relative}
+.rotate-indicator{display:inline-flex;align-items:center;gap:.42rem;pointer-events:none;
+  margin:0 0 .65rem;padding:.32rem .58rem;border:1px solid var(--copper-line);
+  border-radius:999px;background:var(--copper-paper);color:var(--copper-ink);
+  font:650 .69rem/1.1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.rotate-indicator>span{font:650 .89rem/1 var(--sans)}
+.rotate-indicator>span:first-child{--rotate-nudge:-3px}
+.rotate-indicator>span:last-child{--rotate-nudge:3px}
+.rotate-indicator>span{animation:rotate-hint 1.4s ease-in-out .35s 2}
+@keyframes rotate-hint{0%,100%{translate:none}50%{translate:var(--rotate-nudge) 0}}
+@media(min-width:621px){
+  .rotate-indicator{position:absolute;left:50%;bottom:calc(100% + .65rem);translate:-50% 0;margin:0;white-space:nowrap}
+}
+@media(prefers-reduced-motion:reduce){.rotate-indicator>span{animation:none}}
