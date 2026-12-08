@@ -19,3 +19,4 @@
   .deck-intro .hero-links{flex-wrap:nowrap;gap:clamp(.3rem,1.7vw,.65rem)}
   .deck-intro .hero-links a{white-space:nowrap;font-size:clamp(.72rem,3.35vw,.86rem);padding-inline:clamp(.44rem,1.9vw,.72rem);min-height:2.65rem}
 }
+@media(max-width:350px){.deck-intro .resume-file-type{display:none}}
