@@ -31,3 +31,25 @@
   .deck-intro .deck-hero{position:relative;grid-area:1 / 1;inset:auto;translate:none}
   .deck-intro .intro-aside{grid-area:2 / 1;position:relative;z-index:2;margin:0}
 }
+
+/* Small warm accents reference the Cyberdeck’s original orange controls. */
+.intro.deck-intro,.deck-intro + .projects{--portfolio-copper:#a8643e}
+.intro.deck-intro::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse at 66% 42%,#d9a27823 0,transparent 52%),
+             radial-gradient(ellipse at 33% 44%,#8faa9620 0,transparent 47%);
+}
+.deck-intro + .projects .section-head .eyebrow{display:flex;align-items:center;gap:.55rem}
+.deck-intro + .projects .section-head .eyebrow::before{
+  content:"";width:.8rem;height:2px;border-radius:3px;background:var(--portfolio-copper);
+}
+.deck-intro + .projects .gallery-card-meta > span{
+  color:var(--portfolio-copper);transition:transform .2s ease-out,color .2s ease-out;
+}
+.deck-intro + .projects .gallery-card:is(:hover,:focus-visible) .gallery-card-meta > span{
+  transform:translate(3px,-3px);color:#824627;
+}
+@media(prefers-reduced-motion:reduce){
+  .deck-intro + .projects .gallery-card-meta > span{transition:none}
+  .deck-intro + .projects .gallery-card:is(:hover,:focus-visible) .gallery-card-meta > span{transform:none}
+}
