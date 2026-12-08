@@ -1,4 +1,4 @@
-# In Plain Sight · Engineering portfolio
+# Pavlo K. | Hardware & Design
 
 GitHub Pages serves the site from the root of `main`. The homepage links to one gallery per project. Pictures remain visible without JavaScript; the image viewer is an optional enhancement.
 
