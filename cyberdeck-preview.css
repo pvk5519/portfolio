@@ -14,7 +14,7 @@
 @media(min-width:621px){
   .deck-intro h1{translate:0 -.8rem}
   .deck-intro .intro-aside{margin-top:calc(clamp(1.1rem,3.1vw,2.25rem) + .7rem)}
-  .deck-hero{width:min(60%,34rem)}
+  .deck-hero{width:min(60%,34rem);top:calc(clamp(10rem,16.5vw,14.5rem) + 1rem)}
 }
 @media(max-width:620px){
   .deck-intro .hero-links{flex-wrap:nowrap;gap:clamp(.3rem,1.7vw,.65rem)}
