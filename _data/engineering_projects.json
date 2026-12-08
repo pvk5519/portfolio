@@ -8,7 +8,7 @@
       "Hailo-8",
       "Computer vision",
       "Motion control",
-      "Edge AI"
+      "Vision AI"
     ],
     "icon": "inspection",
     "image": "assets/project-yards-bench-rig.webp",
@@ -32,8 +32,7 @@
       "Fusion 360",
       "Meshtastic / LoRa",
       "CNC & 3D printing",
-      "Embedded Linux",
-      "Enclosure design"
+      "Embedded Linux"
     ],
     "icon": "computer",
     "image": "assets/project-cyberdeck-demo-table.webp",
