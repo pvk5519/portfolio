@@ -154,6 +154,13 @@
     "cover": false
   },
   {
+    "src": "assets/project-yards-inspection-setup.webp",
+    "collection": "Yards Brewing",
+    "title": "Can inspection setup on the conveyor",
+    "alt": "Two camera stations, indicator lights, and an inspection display beside the Yards Brewing can conveyor",
+    "cover": false
+  },
+  {
     "src": "assets/project-yards-team-conveyor.webp",
     "collection": "Yards Brewing",
     "title": "Team at the conveyor",
