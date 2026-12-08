@@ -33,12 +33,6 @@
 }
 
 /* Small warm accents reference the Cyberdeck’s original orange controls. */
-.intro.deck-intro,.deck-intro + .projects{--portfolio-copper:#a8643e}
-.intro.deck-intro::before{
-  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(ellipse at 66% 42%,#d9a27823 0,transparent 52%),
-             radial-gradient(ellipse at 33% 44%,#8faa9620 0,transparent 47%);
-}
 .deck-intro + .projects .section-head .eyebrow{display:flex;align-items:center;gap:.55rem}
 .deck-intro + .projects .section-head .eyebrow::before{
   content:"";width:.8rem;height:2px;border-radius:3px;background:var(--portfolio-copper);
@@ -55,6 +49,5 @@
 }
 @media(min-width:621px){
   .intro.deck-intro{--desktop-hero-lift:calc(clamp(1.75rem,3vw,2.75rem) + 20px);margin-block-start:calc(0px - var(--desktop-hero-lift))}
-  .intro.deck-intro::before{inset-block-start:var(--desktop-hero-lift)}
   .intro.deck-intro::after{inset-block-start:calc(var(--desktop-hero-lift) + .85rem)}
 }
