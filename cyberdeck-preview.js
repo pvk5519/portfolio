@@ -1,53 +1,75 @@
 (() => {
-  const deck = document.querySelector('#cyberdeck-preview');
-  if (!deck) return;
-  const stage = deck.querySelector('[data-deck-stage]');
-  const controls = deck.querySelector('[data-deck-controls]');
-  const parts = [...deck.querySelectorAll('[data-deck-part]')];
-  const note = deck.querySelector('[data-deck-note]');
-  const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
-  let x = 10, y = -15, pointer = null, lastX = 0, lastY = 0;
-  function draw() {
-    stage.style.setProperty('--deck-x', x + 'deg');
-    stage.style.setProperty('--deck-y', y + 'deg');
+  const art = document.querySelector('.deck-hero');
+  if (!art) return;
+  const canvas = art.querySelector('canvas');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const count = 16;
+  let loaded = false, loading = false, sprite, index = 0, pointer = null;
+  let originX = 0, originFrame = 0, dragged = false, hoverX = null, hoverFrame = 0;
+  function paint() {
+    if (!loaded) return;
+    const w = canvas.width, h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+    ctx.drawImage(sprite, (index % 4) * w, Math.floor(index / 4) * h, w, h, 0, 0, w, h);
+    canvas.hidden = false;
+    art.dataset.spun = '';
   }
-  function select(part) {
-    deck.dataset.activePart = part.dataset.deckPart;
-    parts.forEach(button => button.setAttribute('aria-pressed', String(button === part)));
-    note.textContent = part.dataset.note;
+  function activate() {
+    if (loading) return;
+    loading = true;
+    sprite = new Image();
+    sprite.onload = () => { loaded = true; paint(); };
+    sprite.onerror = () => { loading = false; };
+    sprite.src = art.dataset.angles;
   }
-  stage.addEventListener('pointerdown', event => {
-    if (pointer !== null || !event.isPrimary || event.button !== 0) return;
+  function seek(frame) {
+    const next = ((frame % count) + count) % count;
+    if (next === index) return;
+    index = next;
+    paint();
+  }
+  const steps = delta => Math.round(delta / Math.max(8, art.clientWidth / 22));
+  art.addEventListener('pointerenter', event => {
+    if (event.pointerType !== 'mouse') return;
+    hoverX = event.clientX;
+    hoverFrame = index;
+  });
+  art.addEventListener('pointerleave', () => { hoverX = null; });
+  art.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
     pointer = event.pointerId;
-    lastX = event.clientX;
-    lastY = event.clientY;
-    stage.setPointerCapture(pointer);
+    dragged = false;
+    originX = event.clientX;
+    originFrame = index;
+    art.setPointerCapture(pointer);
   });
-  stage.addEventListener('pointermove', event => {
-    if (event.pointerId !== pointer) return;
-    y = clamp(y + (event.clientX - lastX) * .45, -54, 54);
-    x = clamp(x - (event.clientY - lastY) * .32, -28, 35);
-    lastX = event.clientX;
-    lastY = event.clientY;
-    draw();
-  });
-  ['pointerup','pointercancel','lostpointercapture'].forEach(type => {
-    stage.addEventListener(type, event => {
-      if (event.pointerId === pointer) pointer = null;
-    });
-  });
-  controls.addEventListener('click', event => {
-    const rotate = event.target.closest('[data-deck-rotate]');
-    const part = event.target.closest('[data-deck-part]');
-    if (rotate) {
-      const value = rotate.dataset.deckRotate;
-      if (value === 'reset') { x = 10; y = -15; }
-      else { y = clamp(y + Number(value), -54, 54); }
-      draw();
+  art.addEventListener('pointermove', event => {
+    if (event.pointerId === pointer) {
+      if (Math.abs(event.clientX - originX) > 5) dragged = true;
+      if (dragged) { activate(); seek(originFrame + steps(event.clientX - originX)); }
+    } else if (pointer === null && hoverX !== null && event.pointerType === 'mouse'
+               && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const dx = event.clientX - hoverX;
+      if (Math.abs(dx) > 5) { activate(); seek(hoverFrame + steps(dx)); }
     }
-    if (part) select(part);
   });
-  select(parts[0]);
-  deck.dataset.ready = '';
-  controls.hidden = false;
+  for (const type of ['pointerup','lostpointercapture','pointercancel']) {
+    art.addEventListener(type, event => {
+      if (event.pointerId === pointer) {
+        pointer = null;
+        if (event.pointerType === 'mouse') { hoverX = event.clientX; hoverFrame = index; }
+      }
+    });
+  }
+  art.addEventListener('click', event => {
+    if (dragged && event.detail !== 0) event.preventDefault();
+    dragged = false;
+  });
+  art.addEventListener('keydown', event => {
+    if (!['ArrowLeft','ArrowRight','Home'].includes(event.key)) return;
+    event.preventDefault();
+    activate();
+    seek(event.key === 'Home' ? 0 : index + (event.key === 'ArrowLeft' ? -1 : 1));
+  });
 })();
