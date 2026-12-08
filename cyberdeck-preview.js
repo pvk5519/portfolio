@@ -76,10 +76,6 @@
       }
     });
   }
-  art.addEventListener('click', event => {
-    if (dragged && event.detail !== 0) event.preventDefault();
-    dragged = false;
-  });
   art.addEventListener('keydown', event => {
     if (!['ArrowLeft','ArrowRight','Home'].includes(event.key)) return;
     event.preventDefault();

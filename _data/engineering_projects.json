@@ -1,29 +1,5 @@
 [
   {
-    "category": "Machine vision",
-    "title": "Yards Brewing can inspection",
-    "description": "Yards Brewing needed to reject defective cans before sealing. I led the design of three options and helped bring a machine-vision prototype to final testing on a Yards-supplied conveyor.",
-    "tags": [
-      "Raspberry Pi 5",
-      "Hailo-8",
-      "Computer vision",
-      "Motion control",
-      "Vision AI"
-    ],
-    "icon": "inspection",
-    "image": "assets/project-yards-bench-rig.webp",
-    "imageAlt": "Camera inspection bench rig with its touchscreen",
-    "collection": "Yards Brewing",
-    "slug": "yards-brewing",
-    "photo_count": 5,
-    "video_count": 1,
-    "story": {
-      "problem": "Yards Brewing approached Penn State Abington and my supervisor, Joe Oakes, because they had no system to catch and reject defective cans before sealing.",
-      "built": "I led the design of three inspection and rejection concepts for Yards to evaluate. Our team took a benchtop machine-vision prototype through to installation on a conveyor supplied by Yards, where the system is now in final testing.",
-      "method": "One option used an off-the-shelf Keyence camera, but it still needed a custom enclosure and a way to adjust camera position. For the prototype, I worked on the camera mount, motion controls, and capture timing, and integrated on-device classification using a Raspberry Pi 5 and Hailo-8."
-    }
-  },
-  {
     "category": "Embedded hardware",
     "title": "Portable Linux cyberdeck",
     "description": "I built a battery-powered Linux cyberdeck in two months as a Penn State internship project. The working prototype combines a touchscreen, keyboard, and wireless tools in a custom enclosure.",
@@ -45,6 +21,30 @@
       "problem": "For my engineering and IT internship at Penn State, I wanted a self-contained Linux workstation for hands-on hardware, networking, and wireless experiments without relying on a desk setup.",
       "built": "In two months, I built a working Ubuntu cyberdeck with a Raspberry Pi 5, NVMe storage, a 7-inch touchscreen, an integrated keyboard and touchpad, and a 20,000 mAh battery. I demonstrated it at Penn State’s Impact Forum.",
       "method": "I laid out the components in Fusion 360 and used 3D-printed fit tests to refine the enclosure around the electronics and controls. The next step is to machine the enclosure in aluminum."
+    }
+  },
+  {
+    "category": "Machine vision",
+    "title": "Yards Brewing can inspection",
+    "description": "Yards Brewing needed to reject defective cans before sealing. I led the design of three options and helped bring a machine-vision prototype to final testing on a Yards-supplied conveyor.",
+    "tags": [
+      "Raspberry Pi 5",
+      "Hailo-8",
+      "Computer vision",
+      "Motion control",
+      "Vision AI"
+    ],
+    "icon": "inspection",
+    "image": "assets/project-yards-bench-rig.webp",
+    "imageAlt": "Camera inspection bench rig with its touchscreen",
+    "collection": "Yards Brewing",
+    "slug": "yards-brewing",
+    "photo_count": 5,
+    "video_count": 1,
+    "story": {
+      "problem": "Yards Brewing approached Penn State Abington and my supervisor, Joe Oakes, because they had no system to catch and reject defective cans before sealing.",
+      "built": "I led the design of three inspection and rejection concepts for Yards to evaluate. Our team took a benchtop machine-vision prototype through to installation on a conveyor supplied by Yards, where the system is now in final testing.",
+      "method": "One option used an off-the-shelf Keyence camera, but it still needed a custom enclosure and a way to adjust camera position. For the prototype, I worked on the camera mount, motion controls, and capture timing, and integrated on-device classification using a Raspberry Pi 5 and Hailo-8."
     }
   },
   {
