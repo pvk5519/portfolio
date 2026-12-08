@@ -7,39 +7,55 @@
   const canvas = art.querySelector('canvas');
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
-  const count = 16;
-  let loaded = false, loading = false, sprite, index = 0, pointer = null;
+  const count = 36, perSheet = 9, columns = 3;
+  const sheetURLs = art.dataset.angles.split(/\s+/).filter(Boolean);
+  const sprites = new Array(sheetURLs.length);
+  const pending = new Set();
+  let activated = false, index = 0, pointer = null;
   let originX = 0, originFrame = 0, dragged = false, auto = null, manual = false;
   function paint() {
-    if (!loaded) return;
-    const w = canvas.width, h = canvas.height;
+    const sprite = sprites[Math.floor(index / perSheet)];
+    if (!sprite) return;
+    const f = index % perSheet, w = canvas.width, h = canvas.height;
     ctx.clearRect(0, 0, w, h);
-    ctx.drawImage(sprite, (index % 4) * w, Math.floor(index / 4) * h, w, h, 0, 0, w, h);
+    ctx.drawImage(sprite, (f % columns) * w, Math.floor(f / columns) * h, w, h, 0, 0, w, h);
     canvas.hidden = false;
     art.dataset.spun = '';
   }
+  function loadSheet(i) {
+    if (sprites[i] || pending.has(i) || !sheetURLs[i]) return;
+    pending.add(i);
+    const image = new Image();
+    image.decoding = 'async';
+    image.onload = () => { pending.delete(i); sprites[i] = image; paint(); };
+    image.onerror = () => { pending.delete(i); };
+    image.src = sheetURLs[i];
+  }
   function activate() {
-    if (loading) return;
-    loading = true;
-    sprite = new Image();
-    sprite.onload = () => { loaded = true; paint(); };
-    sprite.onerror = () => { loading = false; };
-    sprite.src = art.dataset.angles;
+    if (activated) return;
+    activated = true;
+    loadSheet(0);
+    sheetURLs.forEach((_, i) => { if (i !== 0) loadSheet(i); });
   }
   function seek(frame) {
     const next = ((frame % count) + count) % count;
     if (next === index) return;
     index = next;
+    loadSheet(Math.floor(index / perSheet));
     paint();
   }
-  const steps = delta => Math.round(delta / Math.max(8, art.clientWidth / 22));
+  const steps = delta => Math.round(delta / Math.max(6, art.clientWidth / 40));
   function stopAuto() {
     if (auto !== null) { clearInterval(auto); auto = null; }
   }
   function startAuto() {
     if (auto !== null || reducedMotion.matches || document.hidden) return;
     activate();
-    auto = setInterval(() => { if (loaded) seek(index + 1); }, 340);
+    auto = setInterval(() => {
+      const next = (index + 1) % count, sheet = Math.floor(next / perSheet);
+      if (sprites[sheet]) seek(next);
+      else loadSheet(sheet);
+    }, 150);
   }
   hero.addEventListener('pointermove', event => {
     if (event.pointerType !== 'mouse' || pointer !== null) return;
