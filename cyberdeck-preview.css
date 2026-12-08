@@ -13,8 +13,11 @@
 @media(max-width:620px){.intro.deck-intro{padding-block:clamp(5rem,18vw,7rem) 2.35rem}.deck-intro h1{font-size:clamp(2.85rem,10.6vw,4.75rem)}.deck-hero{top:clamp(8rem,30vw,11rem);width:min(calc(100% + .6rem),30rem);opacity:.46}.deck-intro .intro-copy{max-width:26rem}}
 @media(min-width:621px){
   .deck-intro h1{translate:0 -.8rem}
-  .deck-intro .intro-aside{margin-top:calc(clamp(1.1rem,3.1vw,2.25rem) + .7rem)}
-  .deck-hero{width:min(60%,34rem);top:calc(clamp(10rem,16.5vw,14.5rem) + 1rem)}
+  .intro.deck-intro{padding-block:calc(clamp(7.25rem,13vw,11rem) - clamp(0px,calc((100vw - 1150px) * .04),.75rem)) clamp(2.4rem,4.5vw,3.45rem)}
+  .deck-intro .intro-aside{margin-top:calc(clamp(1.1rem,3.1vw,2.25rem) + .7rem - clamp(0px,calc((100vw - 1150px) * .02),.4rem))}
+  .deck-intro .hero-links{margin-top:.95rem}
+  .deck-intro + .projects{padding-block-start:2.65rem}
+  .deck-hero{width:min(60%,34rem);top:calc(clamp(10rem,16.5vw,14.5rem) + 1rem + 20px)}
 }
 @media(max-width:620px){
   .deck-intro .hero-links{flex-wrap:nowrap;gap:clamp(.3rem,1.7vw,.65rem)}
