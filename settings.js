@@ -1,7 +1,7 @@
 // Optional: edit the portfolio copy in GitHub.
 window.PORTFOLIO = {
   name: "Pavlo K.",
-  intro: "I came to hardware through design and IT. I like building things with my hands and taking an idea far enough to see if it works.",
+  intro: "I started in graphic design and moved into IT and hardware. I build things with my hands and turn ideas into working prototypes.",
   about: "I started in graphic design, creating technical renderings and 3D models for signage. The work meant designing around material dimensions, fabrication methods, and installation constraints. I earned my IT degree at Penn State Abington and now work at Penn State as an IT & Engineering Assistant, focused on hardware integration and automation.",
   aboutProjects: "I often lead projects from early design through testing and stay hands-on with Fusion 360 CAD/CAM, CNC fabrication, embedded controls, and software. My experience also includes rapid prototyping with 3D printing, assembling and troubleshooting electronics, and supporting IT infrastructure, from server racks and backup power to networking and cabling."
 };
