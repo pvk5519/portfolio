@@ -6,7 +6,9 @@
     "tags": [
       "Raspberry Pi 5",
       "Hailo-8",
-      "Computer vision"
+      "Computer vision",
+      "Motion control",
+      "Edge AI"
     ],
     "icon": "inspection",
     "image": "assets/project-yards-bench-rig.webp",
@@ -29,7 +31,9 @@
       "Raspberry Pi 5",
       "Fusion 360",
       "Meshtastic / LoRa",
-      "CNC & 3D printing"
+      "CNC & 3D printing",
+      "Embedded Linux",
+      "Enclosure design"
     ],
     "icon": "computer",
     "image": "assets/project-cyberdeck-demo-table.webp",
@@ -51,7 +55,9 @@
     "tags": [
       "CNC repair",
       "Calibration",
-      "Troubleshooting"
+      "Troubleshooting",
+      "Fusion 360 scripting",
+      "Operator interface"
     ],
     "icon": "mill",
     "image": "assets/project-industrial-cnc-spindle.webp",
@@ -78,7 +84,8 @@
       "MangDang Mini Pupper",
       "Computer vision",
       "AprilTags",
-      "Laser cutting"
+      "Laser cutting",
+      "Maze navigation"
     ],
     "icon": "inspection",
     "image": "assets/project-robot-dog-bench.webp",
@@ -100,7 +107,9 @@
     "tags": [
       "CNC milling",
       "CAM & G-code",
-      "Calibration"
+      "Calibration",
+      "Gantry rebuild",
+      "Stepper motors"
     ],
     "icon": "mill",
     "image": "assets/project-university-cnc-build.webp",
@@ -126,7 +135,9 @@
     "tags": [
       "RF hardware",
       "Calibration",
-      "Testing"
+      "Testing",
+      "Antenna fabrication",
+      "Software-defined radio"
     ],
     "icon": "radio",
     "image": "assets/project-radio-telescope-team.webp",
