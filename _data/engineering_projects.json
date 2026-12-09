@@ -26,7 +26,7 @@
   {
     "category": "Machine vision",
     "title": "Yards Brewing can inspection",
-    "description": "Yards Brewing needed to reject defective cans before sealing. I led the design of three options and helped bring a machine-vision prototype to final testing on a Yards-supplied conveyor.",
+    "description": "Yards Brewing needed to reject defective cans before sealing. I led the design of three custom inspection options, and our team installed them on an industrial conveyor supplied by Yards for final testing.",
     "tags": [
       "Raspberry Pi 5",
       "Hailo-8",
@@ -35,15 +35,15 @@
       "Vision AI"
     ],
     "icon": "inspection",
-    "image": "assets/project-yards-bench-rig.webp",
-    "imageAlt": "Camera inspection bench rig with its touchscreen",
+    "image": "assets/20261208_151917.webp",
+    "imageAlt": "Three camera inspection stations mounted along the Yards Brewing industrial can conveyor at Penn State Abington",
     "collection": "Yards Brewing",
     "slug": "yards-brewing",
-    "photo_count": 5,
+    "photo_count": 7,
     "video_count": 1,
     "story": {
       "problem": "Yards Brewing approached Penn State Abington and my supervisor, Joe Oakes, because they had no system to catch and reject defective cans before sealing.",
-      "built": "I led the design of three inspection and rejection concepts for Yards to evaluate. Our team took a benchtop machine-vision prototype through to installation on a conveyor supplied by Yards, where the system is now in final testing.",
+      "built": "I led the design of three custom inspection and rejection solutions for Yards to evaluate. We moved from benchtop prototyping to installing the inspection stations on an industrial conveyor supplied by Yards, where final testing is underway.",
       "method": "One option used an off-the-shelf Keyence camera, but it still needed a custom enclosure and a way to adjust camera position. For the prototype, I worked on the camera mount, motion controls, and capture timing, and integrated on-device classification using a Raspberry Pi 5 and Hailo-8."
     }
   },
