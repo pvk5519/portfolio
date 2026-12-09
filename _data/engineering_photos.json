@@ -1,10 +1,17 @@
 [
   {
+    "src": "assets/20261208_151917.webp",
+    "collection": "Yards Brewing",
+    "title": "Inspection stations on the industrial conveyor",
+    "alt": "Three camera inspection stations mounted along the Yards Brewing industrial can conveyor at Penn State Abington",
+    "cover": true
+  },
+  {
     "src": "assets/project-yards-bench-rig.webp",
     "collection": "Yards Brewing",
     "title": "Camera inspection bench rig",
     "alt": "Inspection rig with a mounted camera, conveyor and touchscreen",
-    "cover": true
+    "cover": false
   },
   {
     "src": "assets/project-yards-camera-mount.webp",
