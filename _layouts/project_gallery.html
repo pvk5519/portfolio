@@ -1,6 +1,7 @@
 {% assign project = site.data.engineering_projects | where: 'slug', page.project_slug | first %}
 {% assign photos = site.data.engineering_photos | where: 'collection', project.collection %}
 {% assign video_group = site.data.engineering_videos | where: 'collection', project.collection | first %}
+{% capture project_tags %}<ul class="project-tags" aria-label="Tools and skills">{% for tag in project.tags %}<li>{{ tag | escape }}</li>{% endfor %}</ul>{% endcapture %}
 <!doctype html>
 <html lang="en">
 <head>
@@ -9,7 +10,7 @@
   <meta name="description" content="{{ project.description | escape }}">
   <meta name="theme-color" content="#f2f4ef">
   <title>{{ project.title | escape }} | Pavlo K. | IT, Fabrication &amp; 3D Design</title>
-  <link rel="stylesheet" href="../../style.css?v=21">
+  <link rel="stylesheet" href="../../style.css?v=22">
   <script defer src="../../settings.js?v=6"></script>
   <script defer src="../../project-viewer.js?v=6"></script>
 </head>
@@ -24,6 +25,7 @@
       <a class="back-link" href="../../#projects">‹ All project galleries</a>
       <p class="eyebrow tech-label" style="margin-top:1.5rem">{{ project.category | escape }}</p>
       <h1 id="project-title">{{ project.title | escape }}</h1>
+      {% if project.slug == 'yards-brewing' %}{{ project_tags }}{% endif %}
     </section>
     <div class="frame project-gallery-layout">
       <div class="project-details">
@@ -37,7 +39,7 @@
         <p class="project-description">{{ project.description | escape }}</p>
         {% endif %}
         {% if project.related %}<p class="project-related"><a class="back-link" href="../{{ project.related.slug | escape }}/">{{ project.related.label | escape }} ›</a></p>{% endif %}
-        <ul class="project-tags" aria-label="Tools and skills">{% for tag in project.tags %}<li>{{ tag | escape }}</li>{% endfor %}</ul>
+        {% unless project.slug == 'yards-brewing' %}{{ project_tags }}{% endunless %}
       </div>
     <section class="detail-photos project-media" id="photos" aria-labelledby="gallery-title">
       <h2 id="gallery-title">Gallery</h2>

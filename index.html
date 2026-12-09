@@ -9,9 +9,9 @@ layout: null
   <meta name="description" content="Hardware, design, and engineering projects by Pavlo K.">
   <meta name="theme-color" content="#f2f4ef">
   <title>Pavlo K. | IT, Fabrication &amp; 3D Design</title>
-  <link rel="stylesheet" href="style.css?v=18">
+  <link rel="stylesheet" href="style.css?v=22">
   <script defer src="settings.js?v=18"></script>
-  <link rel="stylesheet" href="cyberdeck-preview.css?v=19">
+  <link rel="stylesheet" href="cyberdeck-preview.css?v=20">
   <script defer src="cyberdeck-preview.js?v=7"></script>
 </head>
 <body>
@@ -48,7 +48,7 @@ layout: null
       <div class="project-grid" id="project-grid">
         {% for project in site.data.engineering_projects %}
         {% assign project_photos = site.data.engineering_photos | where: "collection", project.collection %}
-        <article class="project-card gallery-card">
+        <article class="project-card gallery-card{% if project.slug == 'yards-brewing' %} yards-card{% endif %}">
           {% if project.image != '' %}<img class="project-photo" src="{{ project.image | escape }}" alt="{{ project.imageAlt | escape }}" {% if forloop.index > 2 %}loading="lazy" {% endif %}decoding="async">{% endif %}
           <div class="project-body">
             <p class="tech-label project-category">{{ project.category | escape }}</p>

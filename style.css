@@ -159,3 +159,10 @@ dialog{border:0;padding:0;margin:auto;max-width:none;width:min(95vw,90rem);max-h
   .project-gallery-layout .grid > :only-child{grid-column:1/-1}
 }
 @media(max-width:899px){.project-gallery-layout .project-media{padding-block-start:1.5rem}}
+
+/* Keep Yards labels together on wider cards without shrinking other project tags. */
+@media(min-width:1000px){
+  .yards-card .project-tags{gap:.25rem}
+  .yards-card .project-tags li{font-size:.8125rem;padding-inline:.29rem}
+}
+.detail-intro > .project-tags{margin:.85rem 0 0}
