@@ -36,9 +36,9 @@ dialog{border:0;padding:0;margin:auto;max-width:none;width:min(95vw,90rem);max-h
 .project-body h3{font:400 clamp(1.5rem,2.5vw,2.1rem)/1.05 var(--serif);letter-spacing:-.035em;margin:0}
 .project-description{color:var(--muted);margin:.65rem 0 1.1rem}
 .project-tags{margin:auto 0 0;padding:0;display:flex;gap:.35rem;flex-wrap:wrap;list-style:none}
-.project-tags li{font-size:.875rem;color:var(--muted)}
-.project-tags{column-gap:.55rem}
-.project-tags li+li::before{content:'';display:inline-block;width:.23rem;height:.23rem;margin-inline-end:.55rem;border-radius:50%;background:var(--portfolio-copper);vertical-align:.17em}
+.project-tags li{font-size:.875rem;padding:.23rem .45rem;border:1px solid var(--line);color:var(--accent);background:#edf3ed}
+.gallery-card .project-tags li:first-child,.detail-intro .project-tags li:first-child{color:var(--copper-ink);border-color:var(--copper-line);background:var(--copper-paper)}
+.detail-intro .project-tags li:not(:first-child){background:#e7f0e9;border-color:#b9cfc0}
 .gallery-card .project-tags{position:relative;z-index:1}
 @media(max-width:800px){.intro{gap:1rem;min-height:20rem}.intro-aside{flex-basis:17.5rem}.project-body{padding:.95rem 1rem 1.2rem}}
 @media(max-width:620px){.project-grid{grid-template-columns:minmax(0,1fr)}.intro{display:block;padding-block:2.45rem;min-height:0}.intro h1{font-size:clamp(2.95rem,11vw,4.6rem)}.intro-aside{margin-top:1rem}.projects{padding-block:2.4rem 3.6rem}.site-header{gap:.5rem}.site-header nav{gap:clamp(.45rem,2vw,.85rem)}.site-header nav a{font-size:.875rem}.wordmark{white-space:nowrap}.brand-label{display:none}}
