@@ -9,12 +9,12 @@
   <meta name="description" content="{{ project.description | escape }}">
   <meta name="theme-color" content="#f2f4ef">
   <title>{{ project.title | escape }} | Pavlo K. | IT, Fabrication &amp; 3D Design</title>
-  <link rel="stylesheet" href="../../style.css?v=18">
+  <link rel="stylesheet" href="../../style.css?v=19">
   <script defer src="../../settings.js?v=6"></script>
   <script defer src="../../project-viewer.js?v=6"></script>
 </head>
 <body>
-  <a class="skip" href="#photos">Skip to photos</a>
+  <a class="skip" href="#photos">Skip to gallery</a>
   <header class="site-header frame">
     <a href="../../" class="wordmark"><span data-name>Pavlo K.</span><span class="brand-label">IT, Fabrication &amp; 3D Design</span></a>
     <nav aria-label="Primary"><a href="../../#projects">Project galleries</a><a href="../../#about">About</a></nav>
@@ -35,11 +35,25 @@
       {% endif %}
       {% if project.related %}<p class="project-related"><a class="back-link" href="../{{ project.related.slug | escape }}/">{{ project.related.label | escape }} ›</a></p>{% endif %}
       <ul class="project-tags" aria-label="Tools and skills">{% for tag in project.tags %}<li>{{ tag | escape }}</li>{% endfor %}</ul>
-      <nav class="detail-nav" aria-label="On this page"><a href="#photos">Photos ({{ photos.size }})</a>{% if video_group %}<a href="#videos">Videos ({{ video_group.clips.size }})</a>{% endif %}</nav>
     </section>
-    <section class="frame detail-photos" id="photos" aria-labelledby="photos-title">
-      <h2 id="photos-title">Photos</h2>
-      <div class="grid">
+    {% capture gallery_clips %}
+      {% if video_group %}
+        {% for clip in video_group.clips %}
+        <figure class="video-clip"{% if forloop.first %} id="videos"{% endif %}>
+          <div class="clip-player">
+            <video controls playsinline preload="none" poster="../../{{ clip.poster | escape }}" aria-labelledby="clip-{{ clip.slug | escape }}-title">
+              <source src="../../{{ clip.src | escape }}" type="video/mp4">
+              <a href="../../{{ clip.src | escape }}">Open the MP4</a>.
+            </video>
+          </div>
+          <figcaption><div class="clip-heading"><h3 id="clip-{{ clip.slug | escape }}-title">{{ clip.title | escape }}</h3><span>{{ clip.seconds }} sec</span></div><p>{{ clip.description | escape }}</p></figcaption>
+        </figure>
+        {% endfor %}
+      {% endif %}
+    {% endcapture %}
+    <section class="frame detail-photos project-media" id="photos" aria-labelledby="gallery-title">
+      <h2 id="gallery-title">Gallery</h2>
+      <div class="grid{% if video_group %} media-grid{% endif %}">
         {% for photo in photos %}
         <figure class="photo">
           <a class="static-photo" href="../../{{ photo.src | escape }}" data-gallery-photo data-caption="{{ photo.title | escape }}" aria-label="View {{ photo.title | escape }}">
@@ -47,27 +61,11 @@
           </a>
           <figcaption><span>{{ photo.title | escape }}</span></figcaption>
         </figure>
+        {% if forloop.index == 2 %}{{ gallery_clips }}{% endif %}
         {% endfor %}
+        {% if photos.size < 2 %}{{ gallery_clips }}{% endif %}
       </div>
     </section>
-    {% if video_group %}
-    <section class="frame detail-videos" id="videos" aria-labelledby="videos-title">
-      <h2 id="videos-title">Videos</h2>
-      <div class="video-grid">
-        {% for clip in video_group.clips %}
-        <figure class="video-clip">
-          <div class="clip-player">
-            <video controls playsinline preload="none" poster="../../{{ clip.poster | escape }}" aria-labelledby="clip-{{ clip.slug | escape }}-title">
-              <source src="../../{{ clip.src | escape }}" type="video/mp4">
-              <a href="../../{{ clip.src | escape }}">Open the MP4</a>.
-            </video>
-          </div>
-          <figcaption><div class="clip-heading"><h4 id="clip-{{ clip.slug | escape }}-title">{{ clip.title | escape }}</h4><span>{{ clip.seconds }} sec</span></div><p>{{ clip.description | escape }}</p></figcaption>
-        </figure>
-        {% endfor %}
-      </div>
-    </section>
-    {% endif %}
   </main>
   <footer class="frame footer"><a href="../../#projects">All project galleries</a><a href="#">Back to top</a></footer>
   <dialog id="viewer" aria-label="Photograph viewer">
