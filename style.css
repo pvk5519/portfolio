@@ -129,3 +129,15 @@ dialog{border:0;padding:0;margin:auto;max-width:none;width:min(95vw,90rem);max-h
 /* Small gallery and footer accents. */
 .detail-photos .photo figcaption,.detail-videos .video-clip figcaption{border-inline-start-color:#bf916d}
 .footer::before{width:3rem;background:linear-gradient(90deg,var(--portfolio-copper) 0 54%,#7da193 54% 100%)}
+
+/* On project pages, photos and clips share one grid with matching tiles. */
+.project-media{padding-block-start:1rem}
+.project-media .media-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.35rem 1.25rem}
+.media-grid > :is(.photo,.video-clip){grid-column:auto}
+.media-grid .photo img,.media-grid .clip-player{aspect-ratio:16/9}
+.media-grid .video-clip{background:none;border:0}
+.media-grid .video-clip figcaption{margin-top:.6rem;border-inline-start:2px solid #bf916d;padding:0 .15rem 0 .65rem;line-height:1.35}
+.media-grid .clip-heading h3{margin:0;font-size:1rem;font-weight:500}
+.media-grid #videos{scroll-margin-top:1.2rem}
+@media(max-width:800px){.project-media .media-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.project-media .media-grid{grid-template-columns:minmax(0,1fr)}}
