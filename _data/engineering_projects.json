@@ -100,6 +100,30 @@
     }
   },
   {
+    "category": "Instrumentation",
+    "title": "Horn antenna radio telescope",
+    "description": "I led a team of community college students in building and testing a horn antenna radio telescope from hardware-store materials and a radio amplifier.",
+    "tags": [
+      "RF hardware",
+      "Calibration",
+      "Testing",
+      "Antenna fabrication",
+      "Software-defined radio"
+    ],
+    "icon": "radio",
+    "image": "assets/project-radio-telescope-team.webp",
+    "imageAlt": "Research team seated beside the horn antenna and their poster",
+    "collection": "Radio Astronomy",
+    "slug": "radio-telescope",
+    "photo_count": 4,
+    "video_count": 0,
+    "story": {
+      "problem": "For an ACURA project, we needed a low-cost radio telescope that students could build and test themselves.",
+      "built": "I led a team of community college students in building a working microwave horn radio telescope from scratch.",
+      "method": "We built the horn from foil-faced insulation board and paired it with a low-noise amplifier and a software-defined radio receiver. We replaced the original wooden base with a telescope mount for steadier pointing, then worked through calibration and signal troubleshooting as a team."
+    }
+  },
+  {
     "category": "Fabrication & motion",
     "title": "Custom three-axis CNC",
     "description": "An ACURA project started as a camera gantry for scanning a workbench. I rebuilt the gantry into a working three-axis CNC for university prototyping.",
@@ -125,30 +149,6 @@
     "related": {
       "slug": "industrial-cnc",
       "label": "See the industrial CNC repair and automation project"
-    }
-  },
-  {
-    "category": "Instrumentation",
-    "title": "Horn antenna radio telescope",
-    "description": "I led a team of community college students in building and testing a horn antenna radio telescope from hardware-store materials and a radio amplifier.",
-    "tags": [
-      "RF hardware",
-      "Calibration",
-      "Testing",
-      "Antenna fabrication",
-      "Software-defined radio"
-    ],
-    "icon": "radio",
-    "image": "assets/project-radio-telescope-team.webp",
-    "imageAlt": "Research team seated beside the horn antenna and their poster",
-    "collection": "Radio Astronomy",
-    "slug": "radio-telescope",
-    "photo_count": 4,
-    "video_count": 0,
-    "story": {
-      "problem": "For an ACURA project, we needed a low-cost radio telescope that students could build and test themselves.",
-      "built": "I led a team of community college students in building a working microwave horn radio telescope from scratch.",
-      "method": "We built the horn from foil-faced insulation board and paired it with a low-noise amplifier and a software-defined radio receiver. We replaced the original wooden base with a telescope mount for steadier pointing, then worked through calibration and signal troubleshooting as a team."
     }
   }
 ]
