@@ -25,21 +25,6 @@
       <p class="eyebrow tech-label" style="margin-top:1.5rem">{{ project.category | escape }}</p>
       <h1 id="project-title">{{ project.title | escape }}</h1>
     </section>
-    {% capture gallery_clips %}
-      {% if video_group %}
-        {% for clip in video_group.clips %}
-        <figure class="video-clip"{% if forloop.first %} id="videos"{% endif %}>
-          <div class="clip-player">
-            <video controls playsinline preload="none" poster="../../{{ clip.poster | escape }}" aria-labelledby="clip-{{ clip.slug | escape }}-title">
-              <source src="../../{{ clip.src | escape }}" type="video/mp4">
-              <a href="../../{{ clip.src | escape }}">Open the MP4</a>.
-            </video>
-          </div>
-          <figcaption><div class="clip-heading"><h3 id="clip-{{ clip.slug | escape }}-title">{{ clip.title | escape }}</h3><span>{{ clip.seconds }} sec</span></div><p>{{ clip.description | escape }}</p></figcaption>
-        </figure>
-        {% endfor %}
-      {% endif %}
-    {% endcapture %}
     <div class="frame project-gallery-layout">
       <div class="project-details">
         {% if project.story %}
@@ -57,16 +42,41 @@
     <section class="detail-photos project-media" id="photos" aria-labelledby="gallery-title">
       <h2 id="gallery-title">Gallery</h2>
       <div class="grid{% if video_group %} media-grid{% endif %}">
-        {% for photo in photos %}
-        <figure class="photo">
-          <a class="static-photo" href="../../{{ photo.src | escape }}" data-gallery-photo data-caption="{{ photo.title | escape }}" aria-label="View {{ photo.title | escape }}">
-            <img src="../../{{ photo.src | escape }}" alt="{{ photo.alt | escape }}" {% if forloop.index > 2 %}loading="lazy" {% endif %}decoding="async">
-          </a>
-          <figcaption><span>{{ photo.title | escape }}</span></figcaption>
-        </figure>
-        {% if forloop.index == 2 %}{{ gallery_clips }}{% endif %}
+        {% assign clip_count = video_group.clips.size | default: 0 %}
+        {% assign media_count = photos.size | plus: clip_count %}
+        {% assign photo_index = 0 %}
+        {% assign clip_index = 0 %}
+        {% for slot in (1..media_count) %}
+          {% assign cycle_position = slot | modulo: 3 %}
+          {% assign show_clip = false %}
+          {% if clip_index < clip_count %}
+            {% if cycle_position == 2 or photo_index >= photos.size %}
+              {% assign show_clip = true %}
+            {% endif %}
+          {% endif %}
+          {% if show_clip %}
+            {% assign clip = video_group.clips[clip_index] %}
+            <figure class="video-clip"{% if clip_index == 0 %} id="videos"{% endif %}>
+              <div class="clip-player">
+                <video controls playsinline preload="none" poster="../../{{ clip.poster | escape }}" aria-labelledby="clip-{{ clip.slug | escape }}-title">
+                  <source src="../../{{ clip.src | escape }}" type="video/mp4">
+                  <a href="../../{{ clip.src | escape }}">Open the MP4</a>.
+                </video>
+              </div>
+              <figcaption><div class="clip-heading"><h3 id="clip-{{ clip.slug | escape }}-title">{{ clip.title | escape }}</h3><span>{{ clip.seconds }} sec</span></div><p>{{ clip.description | escape }}</p></figcaption>
+            </figure>
+            {% assign clip_index = clip_index | plus: 1 %}
+          {% else %}
+            {% assign photo = photos[photo_index] %}
+            <figure class="photo">
+              <a class="static-photo" href="../../{{ photo.src | escape }}" data-gallery-photo data-caption="{{ photo.title | escape }}" aria-label="View {{ photo.title | escape }}">
+                <img src="../../{{ photo.src | escape }}" alt="{{ photo.alt | escape }}" {% if photo_index > 1 %}loading="lazy" {% endif %}decoding="async">
+              </a>
+              <figcaption><span>{{ photo.title | escape }}</span></figcaption>
+            </figure>
+            {% assign photo_index = photo_index | plus: 1 %}
+          {% endif %}
         {% endfor %}
-        {% if photos.size < 2 %}{{ gallery_clips }}{% endif %}
       </div>
     </section>
     </div>
