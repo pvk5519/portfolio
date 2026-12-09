@@ -17,7 +17,7 @@
   .intro.deck-intro{padding-block:calc(clamp(7.25rem,13vw,11rem) - clamp(0px,calc((100vw - 1150px) * .04),.75rem)) calc(clamp(2.4rem,4.5vw,3.45rem) - 20px)}
   .deck-intro .intro-aside{margin-top:calc(clamp(1.1rem,3.1vw,2.25rem) + .7rem - clamp(0px,calc((100vw - 1150px) * .02),.4rem) + 40px)}
   .deck-intro .hero-links{margin-top:.95rem}
-  .deck-intro + .projects{padding-block-start:2.65rem}
+  .deck-intro + .projects{padding-block-start:calc(2.65rem - 10px)}
   .deck-hero{width:min(60%,34rem);top:calc(clamp(10rem,16.5vw,14.5rem) + 1rem + 20px)}
 }
 @media(max-width:620px){
