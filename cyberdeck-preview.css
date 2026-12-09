@@ -16,7 +16,7 @@
   .deck-intro h1{translate:0 -.8rem}
   .intro.deck-intro{padding-block:calc(clamp(7.25rem,13vw,11rem) - clamp(0px,calc((100vw - 1150px) * .04),.75rem)) calc(clamp(2.4rem,4.5vw,3.45rem) - 20px)}
   .deck-intro .intro-aside{margin-top:calc(clamp(1.1rem,3.1vw,2.25rem) + .7rem - clamp(0px,calc((100vw - 1150px) * .02),.4rem) + 40px)}
-  .deck-intro .hero-links{margin-top:.95rem}
+  .deck-intro .hero-links{margin-top:calc(.95rem + 10px)}
   .deck-intro + .projects{padding-block-start:calc(2.65rem - 10px)}
   .deck-hero{width:min(60%,34rem);top:calc(clamp(10rem,16.5vw,14.5rem) + 1rem + 20px)}
 }
@@ -26,8 +26,8 @@
 }
 @media(max-width:350px){.deck-intro .resume-file-type{display:none}}
 @media(max-width:620px){
-  .intro.deck-intro{padding-block:max(0px,calc(1.25rem - 10px)) calc(2.35rem - 20px);row-gap:.85rem}
-  .deck-intro + .projects{padding-block-start:calc(2.4rem - 10px)}
+  .intro.deck-intro{padding-block:max(0px,calc(1.25rem - 10px)) calc(2.35rem - 10px);row-gap:.85rem}
+  .deck-intro + .projects{padding-block-start:calc(2.4rem - 20px)}
   .deck-intro .intro-text{display:contents}
   .deck-intro h1{grid-area:1 / 1;z-index:2;pointer-events:none;translate:0 -.8rem}
   .deck-intro .deck-hero{position:relative;grid-area:1 / 1;inset:auto;translate:none}
