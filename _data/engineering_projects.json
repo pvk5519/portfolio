@@ -29,9 +29,9 @@
     "description": "Yards Brewing needed to reject defective cans before sealing. I led the design of three custom inspection options, and our team installed them on an industrial conveyor supplied by Yards for final testing.",
     "tags": [
       "Raspberry Pi 5",
-      "Hailo-8",
-      "Computer vision",
-      "Motion control",
+      "Custom Fabrication",
+      "Conveyor Integration",
+      "Camera Mounting",
       "Vision AI"
     ],
     "icon": "inspection",
