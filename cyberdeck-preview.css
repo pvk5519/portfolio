@@ -40,12 +40,12 @@
 .deck-intro + .projects .gallery-card-meta > span{
   color:var(--portfolio-copper);transition:transform .2s ease-out,color .2s ease-out;
 }
-.deck-intro + .projects .gallery-card:is(:hover,:focus-visible) .gallery-card-meta > span{
+.deck-intro + .projects .gallery-card:is(:hover,:focus-within) .gallery-card-meta > span{
   transform:translate(3px,-3px);color:#824627;
 }
 @media(prefers-reduced-motion:reduce){
   .deck-intro + .projects .gallery-card-meta > span{transition:none}
-  .deck-intro + .projects .gallery-card:is(:hover,:focus-visible) .gallery-card-meta > span{transform:none}
+  .deck-intro + .projects .gallery-card:is(:hover,:focus-within) .gallery-card-meta > span{transform:none}
 }
 @media(min-width:621px){
   .intro.deck-intro{--desktop-hero-lift:calc(clamp(1.75rem,3vw,2.75rem) + 20px);margin-block-start:calc(0px - var(--desktop-hero-lift))}

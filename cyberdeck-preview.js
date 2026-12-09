@@ -70,10 +70,19 @@
   window.addEventListener('scroll', stopAuto, {passive: true});
   document.addEventListener('visibilitychange', stopAuto);
   reducedMotion.addEventListener?.('change', stopAuto);
+  function stepBy(delta) {
+    stopAuto();
+    manual = true;
+    activate();
+    seek(index + delta);
+  }
+  hero.querySelectorAll('[data-rotate-step]').forEach(button => {
+    button.addEventListener('click', () => stepBy(Number(button.dataset.rotateStep)));
+  });
   const hint = hero.querySelector('.rotate-indicator');
   [art, hint].filter(Boolean).forEach(surface => {
     surface.addEventListener('pointerdown', event => {
-      if (pointer !== null || !event.isPrimary || event.button !== 0) return;
+      if (pointer !== null || !event.isPrimary || event.button !== 0 || event.target.closest('[data-rotate-step]')) return;
       stopAuto();
       pointer = event.pointerId;
       dragged = false;
